@@ -60,11 +60,11 @@ export default function DashboardPage() {
     setPortfolioAllocation(generatePortfolioAllocation())
 
     // Generate combined yield history from all positions
-    if (positionsWithBonds.length > 0) {
-      const firstBondId = positionsWithBonds[0].bondId
-      setYieldData(generateYieldHistory(firstBondId))
-    }
-  }
+    if (positionsWithBonds.length > 0 && positionsWithBonds[0]?.bondId) {
+  const firstBondId = positionsWithBonds[0].bondId
+  setYieldData(generateYieldHistory(firstBondId))
+}
+}
 
   const handleCouponPayout = (bondId: string) => {
     const result = simulateCouponPayout(bondId)
